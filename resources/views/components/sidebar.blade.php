@@ -2,7 +2,7 @@
     <!-- Logo Section -->
     <div class="logo">
         <div class="logo-image">
-            <a href="/">
+            <a href="/dashboard">
                 <img src="{{ asset('images/dashboard.png') }}" alt="Logo">
             </a>
             <span class="logo-text">DTO System</span>
@@ -29,11 +29,16 @@
                 </a>
             </li>
 
-            <li>
-                <a href="/departments">
+            <!-- Departments Management -->
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">
                     <i class="uil uil-building"></i>
                     <span class="link-name">Departments</span>
                 </a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ route('departments.index') }}">Department List</a></li>
+                    <li><a href="{{ route('departments.create') }}">Add Department</a></li>
+                </ul>
             </li>
 
 
