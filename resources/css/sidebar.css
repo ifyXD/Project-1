@@ -1,0 +1,214 @@
+@media (max-width: 400px) {
+  .dashboard-content {
+    margin-left: 0;
+    padding: 15px;
+  }
+}
+/* =======================
+   ROOT VARIABLES
+======================= */
+:root {
+  /* Primary theme colors */
+  --color-primary: #0B5D3B;   /* main green */
+  --color-secondary: #F2C94C; /* yellow accent */
+  --color-dark: #969696;      /* sidebar dark green */
+  --color-accent: #F6D878;    /* light accent */
+
+  /* Standard colors */
+  --color-black: #000;
+  --color-light: #f5f5f5;
+  --color-white: #fff;
+  --color-border: #dcdcdc;
+
+  /* Transition shortcut: only visual properties to avoid layout shifts */
+  --trans-03: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+.sidebar.closed .menu-title {
+  opacity: 0;
+  width: 0;
+}
+.menu-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    padding: 10px 15px;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+/* =======================
+   SIDEBAR
+======================= */
+.sidebar {
+    font-family: Arial, sans-serif;
+  width: 220px;               /* default expanded width */
+  height: 100vh;              /* full height */
+  background: #E5E7EB;
+  color: var(--color-dark);
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px 10px;
+  transition: width 0.3s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
+}
+
+/* Scrollbar styling */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Collapsed sidebar */
+.sidebar.closed {
+  width: 70px;
+}
+
+/* =======================
+   LOGO SECTION
+======================= */
+.logo-image {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.logo-image img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.logo-text {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--color-secondary);
+  white-space: nowrap;
+  transition: var(--trans-03);
+}
+
+/* Hide logo text when collapsed */
+.sidebar.closed .logo-text {
+  opacity: 0;
+  width: 0;
+}
+
+/* =======================
+   MENU LIST
+======================= */
+.menu-list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-list li {
+  margin: 8px 0;
+}
+
+.menu-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #374151; /* softer than pure black */
+  padding: 12px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  height: 44px; /* fixed height to prevent vertical shifts */
+  transition: background-color 0.2s ease, color 0.2s ease; /* avoid transitioning layout properties */
+}
+
+/* Menu icons */
+.menu-list i {
+  font-size: 18px;
+  min-width: 25px;
+  text-align: center;
+}
+
+/* Menu text */
+.link-name {
+  white-space: nowrap;
+  display: inline-block;
+  transition: opacity 0.2s ease, color 0.2s ease; /* only visual transitions */
+}
+
+/* Hide text when collapsed */
+.sidebar.closed .link-name {
+  opacity: 0;
+  width: 0;
+}
+
+/* Center icons when collapsed */
+.sidebar.closed .menu-list a {
+  justify-content: center;
+}
+
+/* Hover and active menu items */
+.menu-list a:hover {
+  background: rgba(255,255,255,0.1);
+}
+.menu-list a.active {
+  background: var(--color-primary);
+}
+
+/* =======================
+   DROPDOWN MENUS
+======================= */
+.dropdown-toggle {
+  cursor: pointer;
+  display: flex;                /* flex to align text and arrow */
+  align-items: center;          /* vertical alignment */
+  justify-content:flex-start; /* space between text and arrow */
+  border-radius: 10px;          /* match menu items */
+  transition: background 0.3s ease;
+}
+
+/* Default arrow for dropdown */
+.dropdown-toggle span::after {
+  content: '▾';                 /* down arrow */
+  display: inline-block;
+  margin-left: 5px;
+  transition: transform 0.3s ease; /* smooth rotation */
+}
+
+/* Rotate arrow when dropdown is active */
+.dropdown.active .dropdown-toggle span::after {
+  transform: rotate(180deg);    /* arrow points up */
+}
+
+/* Dropdown menu container */
+.dropdown-menu {
+  max-height: 0;                /* hide by default */
+  overflow: hidden;             /* hide overflowing items */
+  transition: max-height 0.3s ease;
+  padding-left: 10px;           /* indent submenu */
+  list-style: none;
+}
+
+/* Show dropdown when active */
+.dropdown.active .dropdown-menu {
+  max-height: 500px;            /* adjust based on content */
+}
+
+/* Submenu links styling */
+.dropdown-menu a,
+.dropdown-menu li a {
+  font-size: 14px;
+  padding: 8px 10px;            /* fixed invalid padding */
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  display: block;               /* ensures full clickable width */
+}
+
+/* Hover effect for submenu */
+.dropdown-menu a:hover {
+  background: rgba(255,255,255,0.1);
+}

@@ -1,0 +1,219 @@
+/* Ensure the user table container follows page layout (no fixed left offsets) */
+.table-usercontainer {
+    margin-left: 220px;
+    padding: 30px;
+    background: #dbdbdb;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.closed ~ .table-usercontainer {
+    margin-left: 70px;
+}
+
+@media (max-width: 768px) {
+    .table-usercontainer {
+        margin-left: 20px;
+        margin-right: 20px;
+        padding: 20px;
+    }
+}
+
+.table-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.table-wrapper h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #111827;
+}
+
+.table-usercontainer table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.table-usercontainer thead {
+    background: linear-gradient(135deg, #4CAF50, #43a047);
+    color: white;
+}
+
+.table-usercontainer th,
+.table-usercontainer td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.table-usercontainer .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.table-usercontainer th {
+    font-weight: 600;
+}
+
+.table-usercontainer tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s ease;
+}
+
+.table-usercontainer tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.table-usercontainer tbody tr:hover {
+    background-color: #f1f5f9;
+}
+/* sticky header */
+.table-usercontainer thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+/* action buttons inside table */
+.table-usercontainer .actions { display:flex; gap:8px; }
+.table-usercontainer .actions .btn { padding:6px 8px; font-size:13px; }
+@media (max-width: 768px) {
+    .table-usercontainer {
+        width: 100%;
+        overflow-x: auto; /* scroll on mobile */
+    }
+
+        .table-usercontainer table {
+            min-width: 480px;
+            max-width: 100%;
+        }
+}
+
+@media (max-width: 480px) {
+    .table-usercontainer th,
+    .table-usercontainer td { padding: 10px; font-size: 13px; }
+    .table-usercontainer table { min-width: 420px; }
+}
+
+/* HEADER CONTAINER */
+.page-header {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    margin-left: 220px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.closed ~ .page-header { 
+    margin-left: 70px; 
+}
+
+.sidebar.mobile-open ~ .page-header { 
+    margin-left: 220px; 
+}
+
+@media (max-width: 768px) {
+    .page-header { 
+        margin-left: 20px;
+        margin-right: 20px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* Allow breadcrumb to wrap on small screens and reduce size */
+@media (max-width: 360px) {
+    .breadcrumb { flex-wrap: wrap; gap: 6px; font-size: 13px; }
+    .page-header { padding: 12px 14px; }
+    .page-header { margin-left: 70px; }
+    .sidebar.mobile-open ~ .page-header { margin-left: 220px; }
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #6b7280;
+}
+
+.breadcrumb a:hover {
+    color: #111;
+}
+
+.breadcrumb .current {
+    font-weight: 600;
+    color: #111;
+}
+
+/* ADD BUTTON */
+.btn-add {
+    background: #2e9e73;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-add:hover {
+    background: #248a63;
+}
+
+/* ACTION BUTTONS */
+.btn.edit {
+    background: #2196F3;
+    color: #fff;
+}
+
+.btn.delete {
+    background: #f44336;
+    color: #fff;
+}
+
+/* Ensure form aligns with page content when sidebar is present */
+.form-wrapper { 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-left: 220px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.closed ~ .form-wrapper { 
+    margin-left: 70px;
+}
+
+@media (max-width: 768px) {
+    .form-wrapper { 
+        margin-left: 20px; 
+        margin-right: 20px;
+    }
+}
+

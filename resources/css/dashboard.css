@@ -1,0 +1,378 @@
+/* ===== LAYOUT ===== */
+.dashboard-content {
+  margin-left: 250px;
+  padding: 30px;
+  background: #ffffff;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.dashboard-content.full {
+  margin-left: 80px;
+  padding: 30px;
+  
+
+}
+
+
+/* ===== GRID ===== */
+.chart-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* LEFT bigger than RIGHT */
+  grid-template-rows: auto auto;
+  gap: 24px;
+  margin-top: 20px;
+}
+.chart-box.large {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3; /* spans both rows */
+}
+
+/* Medium charts */
+.chart-box.medium {
+  grid-column: 2 / 3;
+}
+
+/* Optional small */
+.chart-box.small {
+  grid-column: span 1;
+}
+
+.card-container {
+  display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+   gap: 24px;
+  margin-top: 20px;
+}
+/* ===== CARDS ===== */
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+/* Hover + click */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+/* Typography */
+.card-left {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 56px;
+}
+
+.card .icon {
+  width: 28px;
+  height: 28px;
+  color: white;
+}
+
+.card-body {
+  flex: 1 1 auto;
+}
+
+.card-title {
+  font-size: 0.9rem;
+  color: rgba(17,24,39,0.8);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.card-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.card-right {
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring { width:38px; height:38px; }
+.progress-ring .bg { fill:none; stroke:rgba(255,255,255,0.25); stroke-width:4; }
+.progress-ring .fg { fill:none; stroke:#fff; stroke-width:4; stroke-linecap:round; transform:rotate(-90deg); transform-origin:center; }
+
+/* Accent colors */
+.card.accent-blue { background: linear-gradient(90deg, #eef6ff 0%, #ffffff 100%); }
+.card.accent-blue .card-left { background: linear-gradient(180deg,#2563eb,#60a5fa); }
+.card.accent-blue .icon { color: #fff; }
+
+.card.accent-green { background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 100%); }
+.card.accent-green .card-left { background: linear-gradient(180deg,#059669,#34d399); }
+.card.accent-green .icon { color: #fff; }
+
+.card.accent-yellow { background: linear-gradient(90deg, #fffbeb 0%, #ffffff 100%); }
+.card.accent-yellow .card-left { background: linear-gradient(180deg,#d97706,#f59e0b); }
+.card.accent-yellow .icon { color: #fff; }
+
+.card.accent-indigo { background: linear-gradient(90deg, #f5f3ff 0%, #ffffff 100%); }
+.card.accent-indigo .card-left { background: linear-gradient(180deg,#5b21b6,#7c3aed); }
+.card.accent-indigo .icon { color: #fff; }
+
+/* Ensure hover still lifts */
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(2,6,23,0.08); }
+
+/* Highlight card */
+.card.highlight {
+  background: linear-gradient(135deg, #1f7a5a, #2e9e73);
+  color: #fff;
+}
+
+.card.highlight h3,
+.card.highlight p {
+  color: #fff;
+}
+
+/* Small text */
+.card small {
+  font-size: 13px;
+  color: #888;
+}
+
+
+/* ===== QUICK ACTIONS ===== */
+.quick-actions {
+  margin: 20px 0;
+}
+
+.quick-actions .btn {
+  margin-right: 10px;
+  padding: 10px 15px;
+  background: #2e9e73;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.quick-actions .btn:hover {
+  opacity: 0.9;
+}
+
+
+/* ===== CHARTS ===== */
+.chart-box {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.chart-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.chart-controls { display:flex; gap:8px; }
+.btn-switch, .switch-btn { background: transparent; border: 1px solid rgba(15,23,42,0.08); padding:6px 10px; border-radius:8px; font-weight:600; cursor:pointer; }
+.btn-switch.active, .switch-btn.active { background:#2e9e73; color:#fff; border-color: transparent; }
+
+/* Chart switch buttons (top-right inside chart-box) */
+.chart-box { position: relative; }
+.chart-switch {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+.chart-switch .switch-btn {
+  background: rgba(15,23,42,0.06);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.chart-switch .switch-btn.active {
+  background: #111827;
+  color: #fff;
+}
+
+.chart-box canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Explicit heights so charts render with space */
+.chart-box.large canvas { height: 420px !important; }
+.chart-box.medium canvas { height: 240px !important; }
+
+/* Make vehicle doughnut respect a square aspect and be responsive */
+#vehicleChart {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  max-height: 420px;
+}
+
+@media (max-width: 768px) {
+  #vehicleChart { max-height: 360px; }
+  .chart-box.large canvas { height: 360px !important; }
+  .chart-box.medium canvas { height: 200px !important; }
+}
+
+@media (max-width: 480px) {
+  /* avoid fixed tall canvases on very small screens */
+  .chart-box.large canvas { height: auto !important; }
+  .chart-box.medium canvas { height: 180px !important; }
+  #vehicleChart { max-height: 320px; }
+}
+
+/* Sticky table header and hover */
+.styled-table thead th { position: sticky; top: 0; background: #f4f4f4; z-index: 2; }
+.styled-table tbody tr:hover { background: #f8fafc; }
+
+
+/* ===== TABLE ===== */
+.recent-activity {
+  margin-top: 30px;
+}
+
+.recent-activity table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.recent-activity th,
+.recent-activity td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+
+/* ===== FLOATING BUTTON ===== */
+.side-button {
+  position: fixed;
+  right: 25px;
+  top: 120px;
+  background: #ffffff;
+  color: #333;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.side-button:hover {
+  background: #2e9e73;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-left: 80px;
+    padding: 20px;
+  }
+  /* Stack charts on tablet */
+  .chart-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .chart-box.large { grid-column: 1 / -1; grid-row: auto; }
+  .chart-box.medium { grid-column: 1 / -1; }
+  .card-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .dashboard-content {
+    margin-left: 0;
+  }
+  /* Mobile: stack everything, simplify spacing */
+  .card-container { grid-template-columns: 1fr; gap: 12px; }
+  .card { flex-direction: column; align-items: flex-start; padding: 12px; }
+  .card-left { margin-bottom: 8px; }
+  .card-right { margin-top: 10px; align-self: flex-end; }
+  .quick-actions .btn { display: block; width: 100%; margin-bottom: 8px; }
+  .chart-box { padding: 12px; }
+  /* Make tables scroll horizontally on small screens */
+  .tables-container { flex-direction: column; }
+  .table-box { overflow-x: auto; }
+  .styled-table th, .styled-table td { padding: 8px; }
+  /* Ensure doughnut remains square but limits height on small phones */
+  #vehicleChart { max-height: 320px; }
+}
+.tables-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.table-box {
+    flex: 1;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Table border styling */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.styled-table th,
+.styled-table td {
+    border: 1px solid #ddd; /* ✅ border lines */
+    padding: 10px;
+    text-align: left;
+}
+
+.styled-table th {
+    background-color: #f4f4f4;
+}
+
+.styled-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+
+.btn {
+    padding: 6px 12px;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+/* Edit button */
+a.btn {
+    background-color: #2196F3;
+    color: white;
+}
+
+/* Delete button */
+button.btn {
+    background-color: #f44336;
+    color: white;
+}

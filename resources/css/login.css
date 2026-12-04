@@ -1,0 +1,776 @@
+
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at top left, #DDF3E5 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #E8F6ED 0%, transparent 35%),
+        #F3F9F5;
+
+    color: #18352A;
+}
+
+/* =================================
+   LOGIN CONTAINER
+================================= */
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.login-card {
+    background: #FFFFFF;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(46, 139, 87, 0.12);
+    border: 1px solid #DCE9E0;
+    animation: cardEntrance 0.5s ease;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   LOGO AND TITLE
+================================= */
+
+.logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+    background: #DDF3E5;
+    color: #2E8B57;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.08) rotate(-5deg);
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #176B3A;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718078;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #18352A;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+
+    border: 1px solid #DCE9E0;
+    border-radius: 12px;
+
+    outline: none;
+    font-size: 15px;
+    color: #18352A;
+    background: #FAFCFA;
+
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s,
+        background 0.25s;
+}
+
+input:focus {
+    border-color: #2E8B57;
+    box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.10);
+    background: #FFFFFF;
+}
+
+/* Invalid Input */
+
+.input-group input.invalid {
+    border-color: #DC2626;
+    background: #FFF8F8;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* =================================
+   PASSWORD FIELD
+================================= */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 70px;
+}
+
+.show-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: none;
+
+    color: #2E8B57;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.show-password:hover {
+    color: #176B3A;
+}
+
+/* =================================
+   ANIMATED ERROR POPUP
+================================= */
+
+.error-popup {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+
+    margin-bottom: 0;
+
+    transition:
+        grid-template-rows 0.35s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        margin-bottom 0.35s ease,
+        visibility 0.35s ease;
+}
+
+/* Show Error */
+
+.error-popup.show {
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    margin-bottom: 20px;
+}
+
+/* Wrapper for Smooth Expansion */
+
+.error-wrapper {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Error Box */
+
+.error-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px;
+
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 3px solid #DC2626;
+    border-radius: 10px;
+
+    color: #B91C1C;
+}
+
+/* Error Icon */
+
+.error-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    color: #DC2626;
+    margin-top: 1px;
+}
+
+/* Error Text */
+
+.error-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.error-details strong {
+    display: block;
+
+    color: #B91C1C;
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.error-details p {
+    color: #991B1B;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   ERROR EXIT BUTTON
+================================= */
+
+.close-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+
+    color: #B91C1C;
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.close-error:hover {
+    background: #FECACA;
+    transform: scale(1.08);
+}
+
+.close-error:active {
+    transform: scale(0.9);
+}
+
+/* Error Shake Animation */
+
+.error-popup.shake-error {
+    animation: errorShake 0.4s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        translate: 0;
+    }
+
+    20%, 60% {
+        translate: -5px;
+    }
+
+    40%, 80% {
+        translate: 5px;
+    }
+}
+
+/* Server Error Entrance Animation */
+
+.error-popup.server-error {
+    animation: errorEntrance 0.4s ease;
+}
+
+@keyframes errorEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   LOGIN OPTIONS
+================================= */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 0;
+    color: #718078;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remember input {
+    width: auto;
+    accent-color: #2E8B57;
+    cursor: pointer;
+}
+
+.forgot {
+    color: #2E8B57;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot:hover {
+    color: #176B3A;
+    text-decoration: underline;
+}
+
+/* =================================
+   LOGIN BUTTON
+================================= */
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #2E8B57;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.login-btn:hover:not(:disabled) {
+    background: #176B3A;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46, 139, 87, 0.22);
+}
+
+.login-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.login-btn:disabled {
+    opacity: 0.75;
+    cursor: wait;
+}
+
+/* =================================
+   LOADING SPINNER
+================================= */
+
+.login-spinner {
+    display: none;
+ 
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+
+    animation: spin 0.7s linear infinite;
+}
+
+.login-spinner.active {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================
+   FEEDBACK MESSAGE
+================================= */
+
+.message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.success {
+    color: #2E8B57;
+}
+
+.message.error {
+    color: #C0392B;
+}
+
+/* =================================
+   SIGNUP LINK
+================================= */
+
+.signup {
+    text-align: center;
+    margin-top: 25px;
+
+    font-size: 14px;
+    color: #718078;
+}
+
+.signup a {
+    color: #2E8B57;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup a:hover {
+    color: #176B3A;
+    text-decoration: underline;
+}
+
+/* =================================
+   KEYBOARD ACCESSIBILITY
+================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2E8B57;
+    outline-offset: 3px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .options {
+        font-size: 12px;
+    }
+
+    .remember {
+        font-size: 12px;
+    }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+/* =================================
+   REGISTRATION PAGE
+================================= */
+
+.register-container {
+    max-width: 440px;
+}
+
+.register-container .login-card {
+    padding: 35px 40px;
+}
+
+.register-container .subtitle {
+    margin-bottom: 25px;
+}
+
+.register-container .input-group {
+    margin-bottom: 18px;
+}
+
+/* =================================
+   PASSWORD STRENGTH INDICATOR
+================================= */
+
+.password-strength {
+    display: none;
+    margin-top: 12px;
+}
+
+.password-strength.active {
+    display: block;
+    animation: strengthEntrance 0.3s ease;
+}
+
+.strength-track {
+    width: 100%;
+    height: 6px;
+    background: #E5EDE7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 12px;
+
+    transition:
+        width 0.35s cubic-bezier(0.4, 0.0, 0.2, 1),
+        background-color 0.35s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Weak Password */
+
+.strength-bar.weak {
+    width: 25%;
+    background: linear-gradient(90deg, #DC2626, #EF4444);
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.3);
+}
+
+/* Fair Password */
+
+.strength-bar.fair {
+    width: 50%;
+    background: linear-gradient(90deg, #D97706, #F59E0B);
+    box-shadow: 0 0 8px rgba(217, 119, 6, 0.3);
+}
+
+/* Good Password */
+
+.strength-bar.good {
+    width: 75%;
+    background: linear-gradient(90deg, #65A30D, #84CC16);
+    box-shadow: 0 0 8px rgba(101, 163, 13, 0.3);
+}
+
+/* Strong Password */
+
+.strength-bar.strong {
+    width: 100%;
+    background: linear-gradient(90deg, #2E8B57, #10B981);
+    box-shadow: 0 0 8px rgba(46, 139, 87, 0.3);
+}
+
+#strengthText,
+.strength-text {
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.strength-text.weak {
+    color: #DC2626;
+}
+
+.strength-text.fair {
+    color: #D97706;
+}
+
+.strength-text.good {
+    color: #65A30D;
+}
+
+.strength-text.strong {
+    color: #2E8B57;
+}
+
+@keyframes strengthEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   PASSWORD MATCH MESSAGE
+================================= */
+
+.password-match {
+    display: none;
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.password-match.success {
+    display: block;
+    color: #2E8B57;
+}
+
+.password-match.error {
+    display: block;
+    color: #DC2626;
+}
+
+/* Matching Password Input */
+
+.input-group input.valid {
+    border-color: #2E8B57;
+    background: #F3F9F5;
+
+    box-shadow:
+        0 0 0 3px rgba(46, 139, 87, 0.08);
+}
+
+/* =================================
+   ANIMATION
+================================= */
+
+@keyframes strengthEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =================================
+   RESPONSIVE REGISTRATION
+================================= */
+
+@media (max-width: 480px) {
+
+    .register-container .login-card {
+        padding: 28px 22px;
+    }
+
+    .register-container .input-group {
+        margin-bottom: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .strength-bar {
+        transition: none;
+    }
+
+    .password-strength.active {
+        animation: none;
+    }
+
+}
+.success-popup {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px;
+    margin-bottom: 20px;
+
+    background: #E8F6ED;
+    color: #176B3A;
+
+    border: 1px solid #B7DFC5;
+    border-left: 3px solid #2E8B57;
+    border-radius: 10px;
+
+    animation: strengthEntrance 0.4s ease;
+}
+
+.success-icon {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.success-popup strong {
+    font-size: 13px;
+}
+
+.success-popup p {
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+}

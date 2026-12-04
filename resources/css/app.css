@@ -1,0 +1,52 @@
+body {
+    
+    margin: 0;
+    padding: 80px 20px 20px;
+    transition: var(--trans-03);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+
+}
+/* =======================
+   DARK MODE
+======================= */
+
+
+body.dark-mode {
+  background: #1f2937;
+  color: #f8fafc;
+}
+
+/* Sidebar in dark mode */
+body.dark-mode .sidebar {
+  background: var(--color-secondary); /* yellow accent background */
+  color: #1f2937; /* dark text for contrast */
+}
+
+/* Logo text in dark mode */
+body.dark-mode .logo-text {
+  color: #0B5D3B;
+}
+
+/* Sidebar links in dark mode */
+body.dark-mode .menu-list a {
+  color: #1f2937;
+}
+
+/* Hover & active menu in dark mode */
+body.dark-mode .menu-list a:hover {
+  background: rgba(0,0,0,0.1);
+}
+body.dark-mode .menu-list a.active {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* Dropdown links in dark mode */
+body.dark-mode .dropdown-menu a,
+body.dark-mode .dropdown-menu li a {
+  background: rgba(0,0,0,0.05);
+  color: #1f2937;
+}
+
+
