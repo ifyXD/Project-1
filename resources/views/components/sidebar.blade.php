@@ -30,15 +30,11 @@
             </li>
 
             <!-- Departments Management -->
-            <li class="dropdown">
-                <a href="#" class="dropdown-toggle">
+             <li>
+                <a href="{{ route('departments.index') }}">
                     <i class="uil uil-building"></i>
                     <span class="link-name">Departments</span>
                 </a>
-                <ul class="dropdown-menu">
-                    <li><a href="{{ route('departments.index') }}">Department List</a></li>
-                    <li><a href="{{ route('departments.create') }}">Add Department</a></li>
-                </ul>
             </li>
 
 

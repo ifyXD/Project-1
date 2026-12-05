@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/[email protected]/css/remixicon.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ====== HEADER SECTION ====== */
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header-wrapper h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .header-wrapper p {
+            margin: 8px 0 0 0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* ====== BUTTON STYLES ====== */
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #0B5D3B;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-add:hover {
+            background-color: #084c2e;
+            transform: translateY(-2px);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
+        }
+
+        /* ====== SUCCESS MESSAGE ====== */
+        .alert-success {
+            background-color: #d1f4e8;
+            border-left: 5px solid #0B5D3B;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .alert-success-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-success-icon {
+            font-size: 24px;
+            color: #0B5D3B;
+        }
+
+        .alert-success-text {
+            color: #0B5D3B;
+            font-weight: 500;
+        }
+
+        .alert-close-btn {
+            background: none;
+            border: none;
+            color: #0B5D3B;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* ====== STATS CARDS CONTAINER ====== */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* ====== INDIVIDUAL STAT CARDS ====== */
+        .stat-card {
+            border-radius: 12px;
+            padding: 24px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Blue card for total departments */
+        .stat-card-blue {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Yellow/Orange card for colleges */
+        .stat-card-orange {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+        }
+
+        /* Blue card for sub-departments */
+        .stat-card-blue-alt {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Red card for offices */
+        .stat-card-red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+        }
+
+        .stat-card-icon-wrapper {
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-card-icon {
+            font-size: 32px;
+            color: white;
+        }
+
+        .stat-card-content h4 {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .stat-card-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .stat-card-description {
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 4px 0 0 0;
+        }
+
+        /* ====== TABLE CONTAINER ====== */
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        .table-header-count {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        /* ====== TABLE STYLES ====== */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f7fafc;
+        }
+
+        td {
+            padding: 16px;
+            color: #2d3748;
+        }
+
+        /* ====== TABLE CELL STYLES ====== */
+        .cell-code {
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-badge {
+            background-color: #edf2f7;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #2d3748;
+        }
+
+        .cell-name {
+            font-weight: 500;
+        }
+
+        /* ====== DEPARTMENT TYPE BADGES ====== */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-department {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-college {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+
+        .badge-subdepartment {
+            background-color: #fed7aa;
+            color: #9a3412;
+        }
+
+        .badge-office {
+            background-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .cell-email a {
+            color: #3182ce;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cell-email a:hover {
+            text-decoration: underline;
+        }
+
+        .cell-email-empty {
+            color: #cbd5e0;
+        }
+
+        .cell-parent {
+            color: #0B5D3B;
+            font-weight: 500;
+        }
+
+        .cell-parent-empty {
+            color: #cbd5e0;
+        }
+
+        /* ====== ACTION BUTTONS ====== */
+        .actions-cell {
+            text-align: center;
+        }
+
+        .actions-container {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 0;
+        }
+
+        /* View button - Green */
+        .action-btn-view {
+            background-color: #d1fae5;
+            color: #047857;
+        }
+
+        .action-btn-view:hover {
+            background-color: #a7f3d0;
+            transform: scale(1.05);
+        }
+
+        .action-btn-view:active {
+            transform: scale(1);
+        }
+
+        /* Edit button - Blue */
+        .action-btn-edit {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btn-edit:hover {
+            background-color: #bfdbfe;
+            transform: scale(1.05);
+        }
+
+        .action-btn-edit:active {
+            transform: scale(1);
+        }
+
+        /* Delete button - Red */
+        .action-btn-delete {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-btn-delete:hover {
+            background-color: #fecaca;
+            transform: scale(1.05);
+        }
+
+        .action-btn-delete:active {
+            transform: scale(1);
+        }
+
+        /* ====== PAGINATION ====== */
+        .pagination-wrapper {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ====== EMPTY STATE ====== */
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            color: #cbd5e0;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 8px 0;
+            color: #718096;
+            font-size: 18px;
+        }
+
+        .empty-state p {
+            margin: 0 0 20px 0;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .empty-state-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0B5D3B;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .empty-state-btn:hover {
+            background-color: #084c2e;
+        }
+
+        /* ====== UTILITY CLASSES ====== */
+        .text-muted {
+            color: #cbd5e0;
+        }
+
+        .text-secondary {
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <section class="dashboard-content">
+        <!-- ====== HEADER SECTION ====== -->
+        <!-- This section displays the page title and description with an "Add Department" button -->
+        <div class="header-wrapper">
+            <div>
+                <h1>Departments Management</h1>
+                <p>Manage all departments and organizational structure</p>
+            </div>
+            <!-- Add Department Button - Triggers navigation to create a new department -->
+            <a href="#" class="btn-add">
+                <i class="ri-add-line"></i> Add Department
+            </a>
+        </div>
+
+        <!-- ====== SUCCESS MESSAGE (Conditional - only shows if data passed from server) ====== -->
+        <!-- This message appears after successfully creating/updating/deleting a department -->
+        <!-- In production, you'd check: @if(session('success')) -->
+        <div class="alert-success" style="display: none;">
+            <div class="alert-success-content">
+                <i class="ri-check-circle-line alert-success-icon"></i>
+                <span class="alert-success-text">Department created successfully!</span>
+            </div>
+            <!-- Close button to hide the alert -->
+            <button class="alert-close-btn" onclick="this.parentElement.style.display='none';">×</button>
+        </div>
+
+        <!-- ====== STATISTICS CARDS ====== -->
+        <!-- These cards show key metrics about departments -->
+        <!-- Each card displays: Total Count, Title, and Description -->
+        <div class="card-container">
+            <!-- Total Departments Card -->
+            <!-- This counts all departments in the system using $departments->total() -->
+            <div class="stat-card stat-card-blue">
+                <div class="stat-card-icon-wrapper">
+                    <i class="ri-building-line stat-card-icon"></i>
+                </div>
+                <div class="stat-card-content">
+                    <h4>Total Departments</h4>
+                    <div class="stat-card-number">12</div>
+                    <p class="stat-card-description">All departments in the system</p>
+                </div>
+            </div>
+
+            <!-- Colleges Card -->
+            <!-- This counts departments where department_type = 'College' -->
+            <div class="stat-card stat-card-orange">
+                <div class="stat-card-icon-wrapper">
+                    <i class="ri-graduation-cap-line stat-card-icon"></i>
+                </div>
+                <div class="stat-card-content">
+                    <h4>Colleges</h4>
+                    <div class="stat-card-number">5</div>
+                    <p class="stat-card-description">Total colleges</p>
+                </div>
+            </div>
+
+            <!-- Sub-departments Card -->
+            <!-- This counts departments where parent_id is NOT NULL (has a parent) -->
+            <div class="stat-card stat-card-blue-alt">
+                <div class="stat-card-icon-wrapper">
+                    <i class="ri-team-line stat-card-icon"></i>
+                </div>
+                <div class="stat-card-content">
+                    <h4>Sub-departments</h4>
+                    <div class="stat-card-number">8</div>
+                    <p class="stat-card-description">Total sub-departments</p>
+                </div>
+            </div>
+
+            <!-- Offices Card -->
+            <!-- This counts departments where department_type = 'Office' -->
+            <div class="stat-card stat-card-red">
+                <div class="stat-card-icon-wrapper">
+                    <i class="ri-building-line stat-card-icon"></i>
+                </div>
+                <div class="stat-card-content">
+                    <h4>Offices</h4>
+                    <div class="stat-card-number">3</div>
+                    <p class="stat-card-description">Administrative offices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== DEPARTMENTS TABLE ====== -->
+        <!-- This table displays all departments with their details and action buttons -->
+        <div class="table-wrapper">
+            <!-- Table Header Section -->
+            <div class="table-header">
+                <h3>Department List</h3>
+                <span class="table-header-count">12 total</span>
+            </div>
+
+            <!-- Table with Department Data -->
+            <div class="table-scroll">
+                <table>
+                    <!-- Table Headers -->
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Department Name</th>
+                            <th>Type</th>
+                            <th>Head</th>
+                            <th>Email</th>
+                            <th>Parent</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Table Body - Sample data row (In production, this would loop through $departments) -->
+                    <tbody>
+                        <!-- ROW 1 -->
+                        <tr>
+                            <!-- Code Column - Shows department code in a badge -->
+                            <td class="cell-code">
+                                <span class="code-badge">DEPT001</span>
+                            </td>
+
+                            <!-- Department Name Column -->
+                            <td class="cell-name">Information Technology</td>
+
+                            <!-- Type Column - Shows department type with color-coded badge -->
+                            <td>
+                                <span class="badge badge-department">Department</span>
+                            </td>
+
+                            <!-- Department Head Column - Shows the head's name or '—' if none -->
+                            <td class="text-secondary">Dr. John Smith</td>
+
+                            <!-- Email Column - Shows email as a clickable link (mailto:) or '—' if none -->
+                            <td class="text-secondary">
+                                <a href="mailto:[email protected]">[email protected]</a>
+                            </td>
+
+                            <!-- Parent Department Column - Shows parent department name or '—' if none -->
+                            <td class="cell-parent">—</td>
+
+                            <!-- Actions Column - Shows View, Edit, and Delete buttons -->
+                            <td class="actions-cell">
+                                <div class="actions-container">
+                                    <!-- View Button - Shows full department details -->
+                                    <a href="#" class="action-btn action-btn-view" title="View">
+                                        <i class="ri-eye-line"></i>
+                                    </a>
+
+                                    <!-- Edit Button - Opens department edit form -->
+                                    <a href="#" class="action-btn action-btn-edit" title="Edit">
+                                        <i class="ri-pencil-line"></i>
+                                    </a>
+
+                                    <!-- Delete Button - Deletes department (with confirmation prompt) -->
+                                    <button class="action-btn action-btn-delete" title="Delete" onclick="if(confirm('Are you sure you want to delete this department?')) { alert('Department deleted'); }">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 2 -->
+                        <tr>
+                            <td class="cell-code">
+                                <span class="code-badge">COLL001</span>
+                            </td>
+                            <td class="cell-name">College of Science</td>
+                            <td>
+                                <span class="badge badge-college">College</span>
+                            </td>
+                            <td class="text-secondary">Prof. Sarah Johnson</td>
+                            <td class="text-secondary">
+                                <a href="mailto:[email protected]">[email protected]</a>
+                            </td>
+                            <td class="cell-parent">—</td>
+                            <td class="actions-cell">
+                                <div class="actions-container">
+                                    <a href="#" class="action-btn action-btn-view" title="View"><i class="ri-eye-line"></i></a>
+                                    <a href="#" class="action-btn action-btn-edit" title="Edit"><i class="ri-pencil-line"></i></a>
+                                    <button class="action-btn action-btn-delete" title="Delete" onclick="if(confirm('Are you sure you want to delete this department?')) { alert('Department deleted'); }"><i class="ri-delete-bin-line"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 3 -->
+                        <tr>
+                            <td class="cell-code">
+                                <span class="code-badge">SUBDEPT001</span>
+                            </td>
+                            <td class="cell-name">HR Department</td>
+                            <td>
+                                <span class="badge badge-subdepartment">Sub-department</span>
+                            </td>
+                            <td class="text-secondary">Ms. Emily Brown</td>
+                            <td class="text-secondary">
+                                <span class="text-muted">—</span>
+                            </td>
+                            <td class="cell-parent">Information Technology</td>
+                            <td class="actions-cell">
+                                <div class="actions-container">
+                                    <a href="#" class="action-btn action-btn-view" title="View"><i class="ri-eye-line"></i></a>
+                                    <a href="#" class="action-btn action-btn-edit" title="Edit"><i class="ri-pencil-line"></i></a>
+                                    <button class="action-btn action-btn-delete" title="Delete" onclick="if(confirm('Are you sure you want to delete this department?')) { alert('Department deleted'); }"><i class="ri-delete-bin-line"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 4 -->
+                        <tr>
+                            <td class="cell-code">
+                                <span class="code-badge">OFFICE001</span>
+                            </td>
+                            <td class="cell-name">Main Office</td>
+                            <td>
+                                <span class="badge badge-office">Office</span>
+                            </td>
+                            <td class="text-secondary">Mr. David Wilson</td>
+                            <td class="text-secondary">
+                                <a href="mailto:[email protected]">[email protected]</a>
+                            </td>
+                            <td class="cell-parent">—</td>
+                            <td class="actions-cell">
+                                <div class="actions-container">
+                                    <a href="#" class="action-btn action-btn-view" title="View"><i class="ri-eye-line"></i></a>
+                                    <a href="#" class="action-btn action-btn-edit" title="Edit"><i class="ri-pencil-line"></i></a>
+                                    <button class="action-btn action-btn-delete" title="Delete" onclick="if(confirm('Are you sure you want to delete this department?')) { alert('Department deleted'); }"><i class="ri-delete-bin-line"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Section - Would show page links when there are multiple pages -->
+            <div class="pagination-wrapper">
+                <!-- Pagination links would go here -->
+                <span>Page 1 of 2</span>
+            </div>
+        </div>
+
+        <!-- ====== EMPTY STATE (Alternative view when no departments exist) ====== -->
+        <!-- This section is shown instead of the table when there are no departments -->
+        <div class="table-wrapper" style="display: none;">
+            <div class="empty-state">
+                <i class="ri-inbox-line empty-state-icon"></i>
+                <h3>No departments found</h3>
+                <p>Get started by creating your first department.</p>
+                <a href="#" class="empty-state-btn">
+                    <i class="ri-add-line"></i> Create Department
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
